@@ -13,21 +13,7 @@ import {
     Bar
 } from 'recharts'
 import { Link } from 'react-router-dom'
-
-// ... (keep formatTime and filterByTime helper functions same as original)
-
-/**
- * Formats milliseconds into MM:SS.CC or SS.CC format.
- * @param ms Time in milliseconds
- * @returns Formatted time string
- */
-function formatTime(ms: number) {
-    const totalSeconds = ms / 1000
-    const minutes = Math.floor(totalSeconds / 60)
-    const seconds = (totalSeconds % 60).toFixed(2)
-    if (minutes === 0) return seconds
-    return `${minutes}:${seconds.padStart(5, '0')}`
-}
+import { formatTime } from '../lib/formatTime'
 
 type TimeRange = 'today' | 'week' | 'month' | '3months' | 'year' | 'all'
 
